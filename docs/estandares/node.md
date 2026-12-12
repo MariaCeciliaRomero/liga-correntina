@@ -13,7 +13,7 @@ Stack: Express, TypeScript, Vitest. Además de [general.md](general.md).
 | Variables y funciones | `camelCase` | `buscarEquipo` |
 | Tipos | `PascalCase` | `Partido` |
 | Constantes | `UPPER_SNAKE_CASE` | `PUERTO_POR_DEFECTO` |
-| URLs | plural, minúscula, sin verbos | `/equipos`, `/partidos` |
+| URLs | prefijo `/api`, plural, minúscula, sin verbos | `/api/equipos`, `/api/partidos` |
 
 ## Arquitectura
 
@@ -36,7 +36,7 @@ e2e/            servidor levantado de verdad
 - JSON siempre. Status correctos: 200, 201, 400 (entrada inválida), 404 (no existe).
 - Error: `{ "error": "mensaje en español" }`.
 - Se valida el body y los parámetros antes de usarlos.
-- Handler: máximo 15 líneas.
+- Handler: máximo 10 líneas.
 
 ## TypeScript
 
@@ -46,4 +46,5 @@ e2e/            servidor levantado de verdad
 ## Tests
 
 - Vitest + supertest contra `app`, sin abrir puerto.
+- Todo endpoint que recibe un id tiene un test del caso 404.
 - Comandos: `npm test`, `npm run e2e`.

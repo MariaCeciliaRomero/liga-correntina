@@ -31,11 +31,13 @@ src/
 - El componente recibe datos por props; no hace `fetch` directo (eso va en un hook).
 - Lógica pura (cálculos) fuera del componente, en funciones testeables.
 - Sin estado global ni librerías nuevas.
+- Lo importante no se comunica solo con color: también con texto o `aria-label`.
+- Si falta un dato (por ejemplo, un partido sin jugar), el componente muestra un texto que lo dice; nunca queda vacío ni muestra `null`.
 
 ## Límites propios
 
-- Componente: máximo 60 líneas de JSX + lógica.
-- Props: máximo 5. Más → agrupar en un objeto tipado.
+- Componente: máximo 40 líneas de JSX + lógica.
+- Props: máximo 3. Más → agrupar en un objeto tipado.
 
 ## TypeScript
 

@@ -10,3 +10,9 @@
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `npm run dev`
+
+## Tarjeta de partido (implementada)
+
+Cada partido se muestra en una tarjeta (`TarjetaPartido`) con fecha, nombres y marcador.
+El ganador va en negrita y con el texto "Ganó …"; si no, "Empate" o "Por jugar".
+Spec: `specs/tarjeta-partido/`. Probar: `npm run dev`, `npm test`, `npm run e2e`.

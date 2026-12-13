@@ -9,6 +9,8 @@
 | `POST /partidos` | Cargar el resultado de un partido |
 | `GET /equipos/{id}/partidos` | Ver los partidos de un equipo |
 
+Las rutas implementadas llevan el prefijo `/api` (ver "Implementado" abajo).
+
 Forma de un partido:
 
 ```json
@@ -24,3 +26,10 @@ Los datos se guardan en memoria.
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `npm run dev` (puerto 3000)
+
+## Implementado: resultados y partidos
+
+- `POST /api/partidos`: completa un partido sin jugar, buscándolo por `fecha` + `local` + `visitante`. Da 200 con el partido; 404 si no existe; 400 si ya tiene resultado o el body no es válido.
+- `GET /api/equipos/:id/partidos`: devuelve los partidos del equipo ordenados por fecha. Da 404 si el equipo no existe.
+- Probar: `npm test`, `npm run e2e`, o `npm run dev` y luego `curl localhost:3000/api/equipos/sportivo/partidos`.
+- Spec: `specs/resultados-partidos/`.

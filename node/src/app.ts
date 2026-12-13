@@ -72,3 +72,16 @@ app.get('/api/equipos/:id/partidos', (req, res) => {
   if (!esEquipo(req.params.id)) return void res.status(404).json({ error: 'El equipo no existe' })
   res.json(buscarPartidosDeEquipo(req.params.id))
 })
+
+const ERROR_JSON_INVALIDO = 'El body no es un JSON válido'
+const TIPO_ERROR_PARSEO = 'entity.parse.failed'
+
+function esErrorDeParseo(err: unknown): boolean {
+  return typeof err === 'object' && err !== null && (err as { type?: unknown }).type === TIPO_ERROR_PARSEO
+}
+
+// Va después de las rutas: Express solo pasa a un middleware de error los errores de lo registrado antes.
+app.use((err: unknown, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+  if (!esErrorDeParseo(err)) return next(err)
+  res.status(400).json({ error: ERROR_JSON_INVALIDO })
+})

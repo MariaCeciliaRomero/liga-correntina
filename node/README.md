@@ -33,3 +33,9 @@ Probar a mano: `npm run dev` (puerto 3000)
 - `GET /api/equipos/:id/partidos`: devuelve los partidos del equipo ordenados por fecha. Da 404 si el equipo no existe.
 - Probar: `npm test`, `npm run e2e`, o `npm run dev` y luego `curl localhost:3000/api/equipos/sportivo/partidos`.
 - Spec: `specs/resultados-partidos/`.
+
+## Implementado: JSON mal formado
+
+- Un body que no es JSON válido (o es JSON pero no objeto, como `"hola"` o `null`; `null` verificado a mano, sin test) da `400 { "error": "El body no es un JSON válido" }` en JSON, sin HTML ni stack. Cubre todas las rutas.
+- Probar: `npm test`, `npm run e2e`, o `npm run dev` y `curl -i -X POST localhost:3000/api/partidos -H "Content-Type: application/json" -d "{\"fecha\": 3,"`.
+- Spec: `specs/json-mal-formado/`.
